@@ -39,7 +39,14 @@ export default function EventsSection() {
             <div className="flex items-start gap-3 text-xs sm:text-sm text-[#fdf5e6]">
               <Calendar className="w-4 h-4 text-[#ffd778] shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-white">Saturday, 19th December 2026</p>
+                <p className="font-semibold text-white">Monday, 11th January 2027</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 text-xs sm:text-sm text-[#fdf5e6]">
+              <Clock className="w-4 h-4 text-[#ffd778] shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-white">Muhurtham: 11:00 &ndash; 11:30 AM</p>
               </div>
             </div>
 
@@ -67,7 +74,7 @@ export default function EventsSection() {
             {/* Header Badge */}
             <div className="flex items-center justify-between">
               <span className="px-3.5 py-1 rounded-full bg-[#700f15] border border-[#ffd778]/60 text-[#ffd778] text-[10px] font-cinzel font-bold tracking-widest uppercase shadow-sm">
-                Evening Gala
+                At Our Home
               </span>
               <Sparkles className="w-5 h-5 text-[#ffd778]" />
             </div>
@@ -82,7 +89,7 @@ export default function EventsSection() {
             </div>
 
             <p className="font-cormorant italic text-sm text-[#fdebd0] leading-relaxed">
-              An enchanting evening of joyous celebration, music, and dining with the newlyweds Shamith &amp; Harishma and their families.
+              A friendly get-together at our home the same evening. Please join us with your family to bless the newlyweds Shamith &amp; Harishma.
             </p>
           </div>
 
@@ -90,22 +97,22 @@ export default function EventsSection() {
             <div className="flex items-start gap-3 text-xs sm:text-sm text-[#fdf5e6]">
               <Calendar className="w-4 h-4 text-[#ffd778] shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-white">Saturday, 19th December 2026</p>
+                <p className="font-semibold text-white">Monday, 11th January 2027</p>
               </div>
             </div>
 
             <div className="flex items-start gap-3 text-xs sm:text-sm text-[#fdf5e6]">
               <Clock className="w-4 h-4 text-[#ffd778] shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-white">6:00 PM Onwards</p>
+                <p className="font-semibold text-white">5:00 PM &ndash; 9:00 PM</p>
               </div>
             </div>
 
             <div className="flex items-start gap-3 text-xs sm:text-sm text-[#fdf5e6]">
               <MapPin className="w-4 h-4 text-[#ffd778] shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-white">Kannur Gardens</p>
-                <p className="text-[11px] text-[#fce8b3]">Thazhe Chovva, Kannur</p>
+                <p className="font-semibold text-white">Edathil House (Residence)</p>
+                <p className="text-[11px] text-[#fce8b3]">Madathumbhagam, PO Vadakkumbad, Thalassery</p>
               </div>
             </div>
           </div>

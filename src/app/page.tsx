@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import VideoDoorIntro from "@/components/VideoDoorIntro";
+import confetti from "canvas-confetti";
+import FilmIntro, { type IntroPhase } from "@/components/FilmIntro";
 import HeroSection from "@/components/HeroSection";
 import CoupleStoryCard from "@/components/CoupleStoryCard";
 import EventsSection from "@/components/EventsSection";
@@ -15,8 +16,8 @@ import DeveloperCreditWidget from "@/components/DeveloperCreditWidget";
 import FloralPetals from "@/components/FloralPetals";
 
 export default function WeddingPage() {
-  const [invitationOpened, setInvitationOpened] = useState(false);
-  const [videoCompleted, setVideoCompleted] = useState(false);
+  const [phase, setPhase] = useState<IntroPhase>("title");
+  const isOpen = phase === "open";
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   // Play Pesamale soundtrack continuously throughout the whole experience
@@ -32,52 +33,38 @@ export default function WeddingPage() {
     }
   }, []);
 
-  const handleOpenInvitation = useCallback(() => {
-    setInvitationOpened(true);
+  const handleBegin = useCallback(() => {
+    startAudio();
+    setPhase("film");
+  }, [startAudio]);
+
+  // The film's last frame melts into gold and the sealed letter rises over it
+  const handleFilmEnd = useCallback(() => {
+    window.scrollTo(0, 0);
+    setPhase("letter");
   }, []);
 
-  // Ultra-smooth cinematic cubic-bezier camera glide down
-  const cinematicScrollTo = (targetY: number, durationMs = 1500) => {
-    const startY = window.scrollY;
-    const diff = targetY - startY;
-    if (Math.abs(diff) < 2) return;
-
-    const startTime = performance.now();
-    const easeInOutCubic = (t: number) =>
-      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-    const step = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / durationMs, 1);
-      const ease = easeInOutCubic(progress);
-
-      window.scrollTo(0, startY + diff * ease);
-
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      }
-    };
-
-    requestAnimationFrame(step);
-  };
-
-  // ONLY AFTER clicking "You're Welcome" AND after video finishes, unlock and scroll down
-  const handleVideoComplete = useCallback(() => {
-    setVideoCompleted(true);
-
-    // Buttery smooth glide down from the doorway into the wedding card
-    setTimeout(() => {
-      const detailsEl = document.getElementById("wedding-details");
-      if (detailsEl) {
-        const targetY = detailsEl.getBoundingClientRect().top + window.scrollY;
-        cinematicScrollTo(targetY, 1500);
-      }
-    }, 350);
-  }, []);
-
-  // Auto-scroll through invitation: Activated ONLY after video is completely finished
+  // The letter rests for a moment, then the seal breaks and it unfolds into the invitation
   useEffect(() => {
-    if (!videoCompleted || !invitationOpened) return;
+    if (phase !== "letter") return;
+    const timer = setTimeout(() => {
+      setPhase("open");
+      confetti({
+        particleCount: 70,
+        spread: 100,
+        startVelocity: 32,
+        origin: { x: 0.5, y: 0.45 },
+        colors: ["#ffd778", "#fce8b3", "#d4af37", "#ea580c", "#ffffff"],
+        gravity: 0.7,
+        disableForReducedMotion: true,
+      });
+    }, 2700);
+    return () => clearTimeout(timer);
+  }, [phase]);
+
+  // Auto-scroll through invitation: starts only once the letter is open
+  useEffect(() => {
+    if (!isOpen) return;
 
     let animationFrameId: number;
     let isInteracting = false;
@@ -136,7 +123,7 @@ export default function WeddingPage() {
     window.addEventListener("wheel", handleWheel, { passive: true });
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    // Wait until smooth scroll lands on details section before beginning gentle reading glide
+    // Leave time to read the opened letter before the gentle reading glide begins
     const startTimer = setTimeout(() => {
       currentY = window.scrollY;
 
@@ -167,7 +154,7 @@ export default function WeddingPage() {
 
       lastTime = performance.now();
       animationFrameId = requestAnimationFrame(step);
-    }, 2400);
+    }, 6500);
 
     return () => {
       clearTimeout(startTimer);
@@ -175,51 +162,38 @@ export default function WeddingPage() {
       cancelAnimationFrame(animationFrameId);
       cleanupListeners();
     };
-  }, [videoCompleted, invitationOpened]);
+  }, [isOpen]);
 
   return (
     <main
       className={`relative min-h-screen bg-[#3b0508] text-[#fdf5e6] selection:bg-[#ffd778] selection:text-[#3b0508] ${
-        !videoCompleted ? "overflow-hidden h-screen" : "overflow-x-hidden"
+        isOpen ? "overflow-x-hidden" : "overflow-hidden h-dvh"
       }`}
     >
       {/* Pesamale Soundtrack Playing Seamlessly Throughout */}
-      <audio ref={audioRef} src="/pesamale.mp3" loop preload="auto" />
+      <audio ref={audioRef} src="/pesamale.mp3" loop preload="none" />
 
       {/* Falling Jasmine, Marigold & Rose Petals */}
       <FloralPetals />
 
-      {/* Floating Developer Credit Widget */}
-      <DeveloperCreditWidget />
+      {/* Floating Developer Credit Widget (kept off the film) */}
+      {isOpen && <DeveloperCreditWidget />}
 
       {/* Floating Music Player (Pesamale) with Clean Single-Icon Toggle */}
-      <MusicPlayer audioRef={audioRef} />
+      {phase !== "title" && <MusicPlayer audioRef={audioRef} />}
 
-      {/* SECTION 1: HERO VIDEO WITH AMBIENT BACKGROUND ON LARGER SCREENS */}
-      <section className="relative w-full h-screen min-h-screen">
-        <VideoDoorIntro
-          onInvitationOpen={handleOpenInvitation}
-          onVideoComplete={handleVideoComplete}
-          onStartAudio={startAudio}
-          videoCompleted={videoCompleted}
-        />
-      </section>
+      {/* SECTION 1: opening card and animated film */}
+      <FilmIntro phase={phase} onBegin={handleBegin} onFilmEnd={handleFilmEnd} />
 
-      {/* SECTION 2: WEDDING DETAILS BELOW VIDEO (Unlocked ONLY after clicking "You're Welcome" and video completes) */}
-      <div
-        id="wedding-details"
-        className={`relative z-10 transition-all duration-1000 ${
-          videoCompleted
-            ? "opacity-100 translate-y-0"
-            : "opacity-0 pointer-events-none translate-y-12"
-        }`}
-      >
-        {/* Luminous Golden Sanctuary Connection Line from Doorway */}
-        <div className="absolute top-0 inset-x-0 h-28 bg-gradient-to-b from-[#ffd778]/25 via-transparent to-transparent pointer-events-none" />
+      {/* SECTION 2: the letter, which opens in the same place the film was playing */}
+      <div id="wedding-details" className="relative z-10">
+        <HeroSection letter={isOpen ? "open" : phase === "letter" ? "sealed" : "hidden"} />
 
-        {/* Main Royal Card & Highlight Pills (Styled exactly like Reference Image 2) */}
-        <HeroSection />
-
+        <div
+          className={`transition-opacity duration-1000 ${
+            isOpen ? "opacity-100 delay-700" : "opacity-0 pointer-events-none"
+          }`}
+        >
         {/* Couple Photograph & Monogram */}
         <CoupleStoryCard />
 
@@ -240,6 +214,7 @@ export default function WeddingPage() {
 
         {/* Footer & WhatsApp Share */}
         <FooterSection />
+        </div>
       </div>
     </main>
   );

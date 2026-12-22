@@ -32,7 +32,7 @@ export default function WishesWall() {
       id: "3",
       name: "Thalassery & Kannur Friends",
       message:
-        "Hearty congratulations Shamith & Harishma! Eagerly waiting to celebrate your grand day at Kannur Gardens on December 19th!",
+        "Hearty congratulations Shamith & Harishma! Eagerly waiting to celebrate your grand day at Kannur Gardens on January 11th!",
       date: "Nov 2026",
     },
   ]);

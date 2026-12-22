@@ -5,8 +5,8 @@ import { Clock } from "lucide-react";
 import OrnateFrame, { OrnateDivider } from "./OrnateKeralaFrame";
 
 export default function CountdownTimer() {
-  // Target: 19th December 2026, 09:00 AM IST
-  const targetDate = "2026-12-19T09:00:00+05:30";
+  // Target: 11th January 2027, 11:00 AM IST (start of muhurtham)
+  const targetDate = "2027-01-11T11:00:00+05:30";
 
   const [timeLeft, setTimeLeft] = useState<{
     days: number;
@@ -74,7 +74,7 @@ export default function CountdownTimer() {
         </div>
 
         <p className="font-cormorant italic text-xs sm:text-sm text-[#fdebd0] mt-6">
-          Saturday, 19th December 2026 &bull; Kannur Gardens, Thazhe Chovva
+          Monday, 11th January 2027 &bull; Kannur Gardens, Thazhe Chovva
         </p>
       </OrnateFrame>
     </section>

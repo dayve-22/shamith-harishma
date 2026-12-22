@@ -4,9 +4,28 @@ import React from "react";
 import { Calendar, MapPin, Clock } from "lucide-react";
 import { NilavilakkuDiya, OrnateCornerMandala } from "./OrnateKeralaFrame";
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  /** hidden: before the film ends, sealed: letter rising, open: letter unfolded */
+  letter: "hidden" | "sealed" | "open";
+}
+
+export default function HeroSection({ letter }: HeroSectionProps) {
+  const stage = {
+    hidden: "letter-hidden",
+    sealed: "letter-rise",
+    open: "letter-unfold",
+  }[letter];
+
   return (
     <section className="relative pt-6 sm:pt-10 pb-16 px-4 text-center max-w-4xl mx-auto">
+      <div className={`letter-stage ${stage}`}>
+      {/* The two halves of the sealed letter, which swing open over the card */}
+      <div className="letter-gate letter-gate-left" aria-hidden="true" />
+      <div className="letter-gate letter-gate-right" aria-hidden="true" />
+      <div className="letter-seal" aria-hidden="true">
+        <span className="font-script text-2xl whitespace-nowrap">S &amp; H</span>
+      </div>
+
       {/* Main Royal Wedding Card Inspired by Reference Image 2 */}
       <div className="relative rounded-3xl p-7 sm:p-10 md:p-12 bg-gradient-to-b from-[#6b0d13] via-[#52080c] to-[#380407] border-2 border-[#d4af37]/80 shadow-[0_22px_60px_rgba(0,0,0,0.8)] overflow-hidden">
         {/* 4 Image-2 Style Corner Mandalas */}
@@ -82,10 +101,13 @@ export default function HeroSection() {
         {/* Date, Muhurtham & Venue (Formatted like Image 2) */}
         <div className="space-y-2">
           <p className="font-cinzel text-base sm:text-lg md:text-xl font-bold text-[#fff7d6] tracking-wide">
-            Saturday, 19th of December 2026
+            Monday, 11th of January 2027
           </p>
           <p className="font-cormorant italic text-sm sm:text-base text-[#ffd778]">
-            Muhurtham: Morning Auspicious Hours &bull; Reception: 6:00 PM Onwards
+            Muhurtham: between 11:00 &amp; 11:30 AM
+          </p>
+          <p className="font-malayalam text-xs sm:text-sm text-[#f5ebd2]/90">
+            1202 ധനു 26, തിങ്കളാഴ്ച
           </p>
           <p className="font-cinzel text-sm sm:text-base font-semibold text-[#f5ebd2] pt-1">
             Kannur Gardens
@@ -93,17 +115,25 @@ export default function HeroSection() {
           <p className="font-cormorant text-xs sm:text-sm text-[#e0a66d]">
             Thazhe Chovva, Kannur, Kerala
           </p>
+          <p className="font-cormorant italic text-sm sm:text-base text-[#fdebd0] pt-3">
+            Reception the same evening, 5:00 &ndash; 9:00 PM<br />
+            at our residence, Edathil House, Vadakkumbad, Thalassery
+          </p>
         </div>
       </div>
 
+      </div>
+
       {/* Date, Venue, Reception Highlight Boxes */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto mt-8 items-stretch">
+      <div
+        className={`transition-opacity duration-1000 ${letter === "open" ? "opacity-100 delay-700" : "opacity-0"} grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto mt-8 items-stretch`}
+      >
         <div className="p-4 rounded-2xl bg-[#52090e]/90 border border-[#d4af37]/50 flex items-center justify-center gap-3.5 h-full min-h-[82px] shadow-lg">
           <Calendar className="w-5 h-5 text-[#ffd778] shrink-0" />
           <div className="text-left flex flex-col justify-center">
             <p className="font-cinzel text-[10px] text-[#fce8b3] uppercase tracking-wider font-semibold">Date</p>
             <p className="font-cinzel text-xs sm:text-sm font-bold text-white">
-              Saturday, 19 Dec 2026
+              Monday, 11 Jan 2027
             </p>
           </div>
         </div>
@@ -111,7 +141,7 @@ export default function HeroSection() {
         <div className="p-4 rounded-2xl bg-[#52090e]/90 border border-[#d4af37]/50 flex items-center justify-center gap-3.5 h-full min-h-[82px] shadow-lg">
           <MapPin className="w-5 h-5 text-[#ffd778] shrink-0" />
           <div className="text-left flex flex-col justify-center">
-            <p className="font-cinzel text-[10px] text-[#fce8b3] uppercase tracking-wider font-semibold">Venue</p>
+            <p className="font-cinzel text-[10px] text-[#fce8b3] uppercase tracking-wider font-semibold">Wedding &bull; 11:00 &ndash; 11:30 AM</p>
             <p className="font-cinzel text-xs sm:text-sm font-bold text-white">
               Kannur Gardens
             </p>
@@ -124,8 +154,9 @@ export default function HeroSection() {
           <div className="text-left flex flex-col justify-center">
             <p className="font-cinzel text-[10px] text-[#fce8b3] uppercase tracking-wider font-semibold">Reception</p>
             <p className="font-cinzel text-xs sm:text-sm font-bold text-white">
-              6:00 PM Onwards
+              5:00 &ndash; 9:00 PM
             </p>
+            <p className="text-[11px] text-[#ffd778]">Edathil House, Vadakkumbad</p>
           </div>
         </div>
       </div>

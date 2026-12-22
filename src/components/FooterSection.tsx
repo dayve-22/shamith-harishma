@@ -8,7 +8,7 @@ export default function FooterSection() {
   const [copied, setCopied] = useState(false);
 
   const shareText =
-    "🌸 Wedding Invitation | Shamith & Harishma 🌸\n\nCordially invite your esteemed presence with family for the auspicious wedding ceremony and reception of Shamith N & Harishma P on Saturday, 19th December 2026 at Kannur Gardens, Thazhe Chovva, Kannur.\n\nOpen the royal invitation link below:\n";
+    "🌸 Wedding Invitation | Shamith & Harishma 🌸\n\nCordially invite your esteemed presence with family for the auspicious wedding of Shamith N & Harishma P.\n\n📅 Monday, 11th January 2027\n🪔 Muhurtham: 11:00 – 11:30 AM, Kannur Gardens, Thazhe Chovva, Kannur\n🏠 Reception: 5:00 – 9:00 PM, Edathil House, Vadakkumbad, Thalassery\n\nOpen the royal invitation link below:\n";
 
   const handleShare = () => {
     if (navigator.share) {
@@ -95,7 +95,7 @@ export default function FooterSection() {
             Looking forward to celebrating with you
           </p>
           <p className="font-cinzel text-xs text-[#fdebd0]/80 tracking-widest pt-1">
-            19.12.2026 &bull; Kannur Gardens, Thazhe Chovva
+            11.01.2027 &bull; Kannur Gardens, Thazhe Chovva
           </p>
         </div>
 
@@ -135,7 +135,7 @@ export default function FooterSection() {
         <div className="flex items-center justify-center gap-1.5 text-[11px] font-cinzel text-[#ffd778] tracking-wider uppercase">
           <span>Auspicious Vivaha Mangalyam</span>
           <Heart className="w-3 h-3 text-[#ff4d55] fill-current" />
-          <span>2026</span>
+          <span>2027</span>
         </div>
       </div>
     </footer>

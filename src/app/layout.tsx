@@ -3,7 +3,7 @@ import "./globals.css";
 
 const siteTitle = "Wedding Invitation | Shamith & Harishma";
 const siteDesc =
-  "Cordially invite your esteemed presence with family for the auspicious wedding ceremony and reception of Shamith N & Harishma P on Saturday, 19th December 2026 at Kannur Gardens, Thazhe Chovva, Kannur.";
+  "Cordially invite your esteemed presence with family for the auspicious wedding of Shamith N & Harishma P on Monday, 11th January 2027 (Muhurtham 11:00 – 11:30 AM) at Kannur Gardens, Thazhe Chovva, Kannur.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shamith-harishma.wedding"),
@@ -49,7 +49,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700&family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Pinyon+Script&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700&family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Noto+Serif+Malayalam:wght@800&family=Pinyon+Script&display=swap"
           rel="stylesheet"
         />
         <meta property="og:image" content="/og-image.jpg" />

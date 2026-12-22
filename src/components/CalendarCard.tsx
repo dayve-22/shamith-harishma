@@ -9,13 +9,21 @@ export default function CalendarCard() {
 
   const weekDays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
 
-  // December 2026: Dec 1 is Tuesday -> 1 empty cell before Day 1
-  const emptyDays = [null];
+  // January 2027: Jan 1 is Friday -> 4 empty cells before Day 1
+  const emptyDays = [null, null, null, null];
   const daysInMonth = Array.from({ length: 31 }, (_, i) => i + 1);
 
-  // Google Calendar URL
-  const googleCalendarUrl =
-    "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Ceremony+%26+Reception+|+Shamith+N+%26+Harishma+P&dates=20261219T033000Z/20261219T163000Z&details=Auspicious+Wedding+Ceremony+and+Reception+of+Shamith+N+and+Harishma+P+at+Kannur+Gardens,+Thazhe+Chovva,+Kannur.&location=Kannur+Gardens,+Thazhe+Chovva,+Kannur";
+  // The wedding and the reception are at different places, so each gets its own calendar entry
+  const googleCalendarLinks = [
+    {
+      label: "Add Wedding",
+      url: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Muhurtham+|+Shamith+%26+Harishma&dates=20270111T053000Z/20270111T060000Z&details=Muhurtham+between+11:00+and+11:30+AM&location=Kannur+Gardens,+Thazhe+Chovva,+Kannur",
+    },
+    {
+      label: "Add Reception",
+      url: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Reception+|+Shamith+%26+Harishma&dates=20270111T113000Z/20270111T153000Z&details=Reception+5:00+PM+to+9:00+PM+at+our+residence&location=Edathil+House,+Madathumbhagam,+Vadakkumbad,+Thalassery,+Kannur+670105",
+    },
+  ];
 
   // Download iCal (.ics)
   const downloadIcs = () => {
@@ -26,11 +34,23 @@ export default function CalendarCard() {
       "CALSCALE:GREGORIAN",
       "METHOD:PUBLISH",
       "BEGIN:VEVENT",
-      "SUMMARY:Wedding Ceremony & Reception | Shamith & Harishma",
-      "DESCRIPTION:Cordially invite your esteemed presence with family for the auspicious wedding and reception of Shamith N & Harishma P.",
-      "LOCATION:Kannur Gardens, Thazhe Chovva, Kannur",
-      "DTSTART:20261219T033000Z",
-      "DTEND:20261219T163000Z",
+      "UID:wedding-20270111@shamith-harishma",
+      "DTSTAMP:20261222T000000Z",
+      "SUMMARY:Wedding Muhurtham | Shamith & Harishma",
+      "DESCRIPTION:Muhurtham between 11:00 and 11:30 AM.",
+      "LOCATION:Kannur Gardens\\, Thazhe Chovva\\, Kannur",
+      "DTSTART:20270111T053000Z",
+      "DTEND:20270111T060000Z",
+      "STATUS:CONFIRMED",
+      "END:VEVENT",
+      "BEGIN:VEVENT",
+      "UID:reception-20270111@shamith-harishma",
+      "DTSTAMP:20261222T000000Z",
+      "SUMMARY:Wedding Reception | Shamith & Harishma",
+      "DESCRIPTION:Reception from 5:00 PM to 9:00 PM at our residence.",
+      "LOCATION:Edathil House\\, Madathumbhagam\\, Vadakkumbad\\, Thalassery\\, Kannur 670105",
+      "DTSTART:20270111T113000Z",
+      "DTEND:20270111T153000Z",
       "STATUS:CONFIRMED",
       "END:VEVENT",
       "END:VCALENDAR",
@@ -58,7 +78,7 @@ export default function CalendarCard() {
             The Wedding Month
           </span>
           <h3 className="font-cinzel text-2xl sm:text-3xl font-extrabold gold-gradient-text mt-1">
-            December 2026
+            January 2027
           </h3>
         </div>
 
@@ -83,7 +103,7 @@ export default function CalendarCard() {
           ))}
 
           {daysInMonth.map((day) => {
-            const isWeddingDay = day === 19;
+            const isWeddingDay = day === 11;
             return (
               <div
                 key={day}
@@ -104,16 +124,19 @@ export default function CalendarCard() {
 
         {/* Save to Calendar Actions */}
         <div className="mt-8 pt-6 border-t border-[#d4af37]/35 flex flex-col sm:flex-row items-center justify-center gap-3">
+          {googleCalendarLinks.map((link) => (
           <a
-            href={googleCalendarUrl}
+            key={link.label}
+            href={link.url}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#680f14] hover:bg-[#82141a] border border-[#ffd778]/60 text-[#ffd778] text-xs font-cinzel font-semibold tracking-wider transition-all duration-300 hover:scale-105 shadow-md"
           >
             <CalendarIcon className="w-4 h-4 text-[#ffd778]" />
-            <span>Google Calendar</span>
+            <span>{link.label}</span>
             <ExternalLink className="w-3 h-3 text-[#ffd778]" />
           </a>
+          ))}
 
           <button
             onClick={downloadIcs}
@@ -127,7 +150,7 @@ export default function CalendarCard() {
             ) : (
               <>
                 <Download className="w-4 h-4" />
-                <span>Download iCal (.ics)</span>
+                <span>iCal (.ics)</span>
               </>
             )}
           </button>
