@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Play, SkipForward } from "lucide-react";
+import { SkipForward } from "lucide-react";
 
 /**
  * title  – first frame of the video with the title on it, waits for one tap
@@ -115,22 +115,30 @@ export default function FilmIntro({ phase, onBegin, onFilmEnd }: FilmIntroProps)
 
         {/* Movie title, written on the video itself */}
         <div className={`film-title ${titleOn ? "film-title-on" : ""}`}>
-          <h1 className="font-film text-[#ffe3a0]">
-            <span className="block text-[1.85rem] sm:text-4xl leading-[1.5]">ഷമിത്തിന്റെയും</span>
-            <span className="block text-[1.85rem] sm:text-4xl leading-[1.5]">ഹരിഷ്മയുടെയും</span>
-            <span className="block text-[4.2rem] sm:text-7xl leading-[1.35]">മംഗലം</span>
+          {/* Title artwork, drawn from the open Uroob typeface */}
+          <h1 className="w-[84%] max-w-[24rem]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/kalyanam-title-v2.svg"
+              alt="ഷമിത്തിന്റെയും ഹരിഷ്മയുടെയും കല്യാണം"
+              width={974}
+              height={660}
+              className="film-lettering w-full h-auto"
+            />
           </h1>
 
+          {/* "Keri baa": come on in, the way Kannur says it */}
           <button
             type="button"
             onClick={begin}
             disabled={!waiting}
-            className={`mt-6 inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-[#ffd778] via-[#fce8b3] to-[#d4af37] text-[#3b0508] font-cinzel font-bold text-sm tracking-wider shadow-[0_10px_40px_rgba(0,0,0,0.6)] active:scale-95 hover:scale-105 transition-all duration-500 cursor-pointer ${
+            aria-label="കേറി ബാ... (tap to begin)"
+            className={`keri-baa mt-7 inline-flex items-center rounded-full px-7 py-3.5 text-[#8a0f12] cursor-pointer transition-opacity duration-500 ${
               waiting ? "opacity-100" : "opacity-0 pointer-events-none"
             }`}
           >
-            <Play className="w-4 h-4 fill-current" />
-            <span>Tap to Begin</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/keri-baa-v2.svg" alt="" width={985} height={148} className="h-6 sm:h-7 w-auto" />
           </button>
         </div>
 

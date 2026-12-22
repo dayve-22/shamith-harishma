@@ -195,12 +195,31 @@
   justify-content: center;
   padding: 0 1rem 9vh;
   text-align: center;
-  background: radial-gradient(ellipse 75% 42% at 50% 46%, rgba(24, 4, 4, 0.82) 0%, rgba(24, 4, 4, 0.5) 60%, transparent 100%);
-  text-shadow: 0 2px 5px rgba(20, 2, 3, 0.9), 0 0 26px rgba(255, 190, 90, 0.35);
+  background: radial-gradient(ellipse 95% 44% at 50% 45%, rgba(14, 3, 2, 0.92) 0%, rgba(14, 3, 2, 0.82) 45%, rgba(14, 3, 2, 0.4) 75%, transparent 100%);
   opacity: 0;
   transform: scale(1.08);
   transition: opacity 0.8s ease, transform 1.2s ease-out;
   pointer-events: none;
+}
+.film-lettering {
+  filter: drop-shadow(0 2px 3px rgba(10, 1, 1, 0.95));
+}
+
+/* Marigold "keri baa" button: a small beckoning bounce so guests know to touch it */
+.keri-baa {
+  background: #ffd021;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 0 rgba(255, 208, 33, 0.6);
+  animation: keriBaa 1.9s ease-in-out infinite;
+}
+.keri-baa:active {
+  background: #ffe06a;
+}
+@keyframes keriBaa {
+  0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 0 rgba(255, 208, 33, 0.6); }
+  50% { transform: scale(1.05); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 14px rgba(255, 208, 33, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .keri-baa { animation: none; }
 }
 .film-title-on {
   opacity: 1;
