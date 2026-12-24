@@ -27,7 +27,8 @@ export default function FamilySection() {
                 Groom
               </p>
               <h4 className="font-script text-3xl gold-gradient-text">
-                Shamith N
+                Shamith{" "}
+                <span className="font-cinzel text-2xl font-semibold">N</span>
               </h4>
             </div>
 
@@ -78,7 +79,8 @@ export default function FamilySection() {
                 Bride
               </p>
               <h4 className="font-script text-3xl gold-gradient-text">
-                Harishma P
+                Harishma{" "}
+                <span className="font-cinzel text-2xl font-semibold">P</span>
               </h4>
             </div>
 
