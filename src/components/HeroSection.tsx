@@ -1,8 +1,18 @@
 "use client";
 
 import React from "react";
-import { Calendar, MapPin, Clock } from "lucide-react";
+import { Navigation, Phone } from "lucide-react";
 import { NilavilakkuDiya, OrnateCornerMandala } from "./OrnateKeralaFrame";
+
+// Opens navigation straight to the Kannur Gardens listing on Google Maps
+const VENUE_DIRECTIONS_URL =
+  "https://www.google.com/maps/dir/?api=1&destination=Kannur+Gardens+Thazhe+Chovva+Kannur&destination_place_id=ChIJQxjCLiwjpDsRVmofMFqxnwo";
+
+// The house has no Google listing of its own, and searching "Edathil House" finds a different
+// house in Kodiyeri. Until the family's exact pin is pasted here, this opens the area only.
+// With the exact pin, change the button text below to "Get Directions".
+const RESIDENCE_MAP_URL =
+  "https://www.google.com/maps/search/?api=1&query=Madathumbhagam+Vadakkumbad+Thalassery+Kerala+670105";
 
 interface HeroSectionProps {
   /** hidden: before the film ends, sealed: letter rising, open: letter unfolded */
@@ -98,67 +108,65 @@ export default function HeroSection({ letter }: HeroSectionProps) {
           <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#ffd778]" />
         </div>
 
-        {/* Date, Muhurtham & Venue (Formatted like Image 2) */}
+        {/* Date */}
         <div className="space-y-2">
           <p className="font-cinzel text-base sm:text-lg md:text-xl font-bold text-[#fff7d6] tracking-wide">
             Monday, 11th of January 2027
           </p>
-          <p className="font-cormorant italic text-sm sm:text-base text-[#ffd778]">
-            Muhurtham: between 11:00 &amp; 11:30 AM
-          </p>
           <p className="font-malayalam text-xs sm:text-sm text-[#f5ebd2]/90">
             1202 ധനു 26, തിങ്കളാഴ്ച
           </p>
-          <p className="font-cinzel text-sm sm:text-base font-semibold text-[#f5ebd2] pt-1">
-            Kannur Gardens
-          </p>
-          <p className="font-cormorant text-xs sm:text-sm text-[#e0a66d]">
-            Thazhe Chovva, Kannur, Kerala
-          </p>
-          <p className="font-cormorant italic text-sm sm:text-base text-[#fdebd0] pt-3">
-            Reception the same evening, 5:00 &ndash; 9:00 PM<br />
-            at our residence, Edathil House, Vadakkumbad, Thalassery
-          </p>
+        </div>
+
+        {/* Where to go: each place with its own directions button */}
+        <div className="relative z-10 mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+          <div className="rounded-2xl bg-[#3f0609]/70 border border-[#d4af37]/50 px-4 py-5 flex flex-col items-center">
+            <p className="font-cinzel text-xs text-[#ffd778] uppercase tracking-[0.2em] font-bold">Wedding</p>
+            <p className="font-cinzel text-sm font-semibold text-[#fff7d6] mt-1">Muhurtham 11:00 &ndash; 11:30 AM</p>
+            <p className="font-cinzel text-xl font-bold text-[#ffd778] mt-3">Kannur Gardens</p>
+            <p className="font-cormorant text-base text-[#fdebd0] leading-snug mt-1 mb-4">
+              Thazhe Chovva, Kannur
+            </p>
+            <a
+              href={VENUE_DIRECTIONS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto w-full min-h-12 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#ffd778] via-[#fce8b3] to-[#d4af37] text-[#3b0508] text-sm font-cinzel font-bold tracking-wide shadow-lg"
+            >
+              <Navigation className="w-4 h-4 fill-current shrink-0" />
+              <span>Get Directions</span>
+            </a>
+          </div>
+
+          <div className="rounded-2xl bg-[#3f0609]/70 border border-[#d4af37]/50 px-4 py-5 flex flex-col items-center">
+            <p className="font-cinzel text-xs text-[#ffd778] uppercase tracking-[0.2em] font-bold">Reception</p>
+            <p className="font-cinzel text-sm font-semibold text-[#fff7d6] mt-1">5:00 &ndash; 9:00 PM</p>
+            <p className="font-cinzel text-xl font-bold text-[#ffd778] mt-3">Edathil House</p>
+            <p className="font-cormorant text-base text-[#fdebd0] leading-snug mt-1 mb-4">
+              Madathumbhagam,<br />
+              PO Vadakkumbad, Thalassery,<br />
+              Kannur &ndash; 670105
+            </p>
+            <a
+              href={RESIDENCE_MAP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto w-full min-h-12 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#ffd778] via-[#fce8b3] to-[#d4af37] text-[#3b0508] text-sm font-cinzel font-bold tracking-wide shadow-lg"
+            >
+              <Navigation className="w-4 h-4 fill-current shrink-0" />
+              <span>View Area on Map</span>
+            </a>
+            <a
+              href="tel:+918867108548"
+              className="mt-2 min-h-11 inline-flex items-center justify-center gap-2 text-sm font-semibold text-[#ffd778]"
+            >
+              <Phone className="w-4 h-4 shrink-0" />
+              <span>88671 08548</span>
+            </a>
+          </div>
         </div>
       </div>
 
-      </div>
-
-      {/* Date, Venue, Reception Highlight Boxes */}
-      <div
-        className={`transition-opacity duration-1000 ${letter === "open" ? "opacity-100 delay-700" : "opacity-0"} grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto mt-8 items-stretch`}
-      >
-        <div className="p-4 rounded-2xl bg-[#52090e]/90 border border-[#d4af37]/50 flex items-center justify-center gap-3.5 h-full min-h-[82px] shadow-lg">
-          <Calendar className="w-5 h-5 text-[#ffd778] shrink-0" />
-          <div className="text-left flex flex-col justify-center">
-            <p className="font-cinzel text-[10px] text-[#fce8b3] uppercase tracking-wider font-semibold">Date</p>
-            <p className="font-cinzel text-xs sm:text-sm font-bold text-white">
-              Monday, 11 Jan 2027
-            </p>
-          </div>
-        </div>
-
-        <div className="p-4 rounded-2xl bg-[#52090e]/90 border border-[#d4af37]/50 flex items-center justify-center gap-3.5 h-full min-h-[82px] shadow-lg">
-          <MapPin className="w-5 h-5 text-[#ffd778] shrink-0" />
-          <div className="text-left flex flex-col justify-center">
-            <p className="font-cinzel text-[10px] text-[#fce8b3] uppercase tracking-wider font-semibold">Wedding &bull; 11:00 &ndash; 11:30 AM</p>
-            <p className="font-cinzel text-xs sm:text-sm font-bold text-white">
-              Kannur Gardens
-            </p>
-            <p className="text-[11px] text-[#ffd778]">Thazhe Chovva, Kannur</p>
-          </div>
-        </div>
-
-        <div className="p-4 rounded-2xl bg-[#52090e]/90 border border-[#d4af37]/50 flex items-center justify-center gap-3.5 h-full min-h-[82px] shadow-lg">
-          <Clock className="w-5 h-5 text-[#ffd778] shrink-0" />
-          <div className="text-left flex flex-col justify-center">
-            <p className="font-cinzel text-[10px] text-[#fce8b3] uppercase tracking-wider font-semibold">Reception</p>
-            <p className="font-cinzel text-xs sm:text-sm font-bold text-white">
-              5:00 &ndash; 9:00 PM
-            </p>
-            <p className="text-[11px] text-[#ffd778]">Edathil House, Vadakkumbad</p>
-          </div>
-        </div>
       </div>
     </section>
   );

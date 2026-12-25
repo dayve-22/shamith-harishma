@@ -6,10 +6,7 @@ import FilmIntro, { type IntroPhase } from "@/components/FilmIntro";
 import HeroSection from "@/components/HeroSection";
 import CoupleStoryCard from "@/components/CoupleStoryCard";
 import EventsSection from "@/components/EventsSection";
-import CalendarCard from "@/components/CalendarCard";
 import CountdownTimer from "@/components/CountdownTimer";
-import VenueSection from "@/components/VenueSection";
-import FamilySection from "@/components/FamilySection";
 import FooterSection from "@/components/FooterSection";
 import MusicPlayer from "@/components/MusicPlayer";
 import DeveloperCreditWidget from "@/components/DeveloperCreditWidget";
@@ -202,15 +199,6 @@ export default function WeddingPage() {
 
         {/* Live Countdown Timer */}
         <CountdownTimer />
-
-        {/* Save the Date & Calendar Card */}
-        <CalendarCard />
-
-        {/* Venue Location & Navigation */}
-        <VenueSection />
-
-        {/* Family Lineage & Hosts */}
-        <FamilySection />
 
         {/* Footer & WhatsApp Share */}
         <FooterSection />
